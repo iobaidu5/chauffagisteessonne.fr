@@ -1,0 +1,214 @@
+
+
+/* ============================================================
+   == site2jekyll responsive fixes ==
+   Battle-tested on the BH boilerplate theme (climatisation-77).
+   Safe to keep even if a given section is absent from the site.
+   ============================================================ */
+
+/* ---- header: logo | nav | CTA on one line at every width >=768 ---- */
+@media (min-width: 768px) {
+  .menu .header1 { display: flex; align-items: center; }
+  .menu .header1:before, .menu .header1:after { content: none; }
+  .menu .header1 > [class*="col-sm"] { float: none !important; width: auto; flex: 0 0 auto; }
+  .menu .header1 > .col-sm-6 { flex: 1 1 auto; min-width: 0; }
+  .menu .header1 .logo { height: auto; }
+  .menu .header1 .logo img { max-width: 127px; height: auto; }
+  .menu .header1 nav { padding-top: 0; }
+  .menu .header1 nav ul { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; }
+  .menu .header1 nav li { white-space: nowrap; }
+  .menu .header1 .navbar-collapse.collapse { padding: 0; }
+  .menu .header1 .button { top: 0; margin-top: 0; white-space: nowrap; }
+}
+@media (min-width: 993px) and (max-width: 1199px) {
+  .menu .header1 nav a { font-size: 14px; padding: 8px 6px; }
+}
+@media (min-width: 768px) and (max-width: 992px) {
+  .menu .header1 nav a { font-size: 12px; padding: 8px 4px; }
+  .menu .header1 .button { font-size: 11px; padding: 6px 10px; }
+  .menu .header1 .logo img { max-width: 100px; }
+}
+
+/* ---- mobile header: logo left, hamburger right, tidy dropdown ---- */
+@media (max-width: 767px) {
+  .menu { padding: 10px 0; min-height: 0; }
+  .menu .header1 { position: relative; }
+  .menu .header1 > [class*="col-"] { position: static; }
+  .menu .header1 .navbar-header { float: none; }
+  .menu .header1 .navbar-toggle { position: absolute; top: 14px; right: 15px; margin: 0; z-index: 5; border-radius: 4px; }
+  .menu .header1 .logo { display: block; text-align: left; height: auto; }
+  .menu .header1 .logo img { max-width: 110px; height: auto; }
+  .menu .header1 nav { padding-top: 0; }
+  .menu .navbar-collapse { border: 0; box-shadow: none; }
+  .menu .navbar-collapse.in { border-top: 1px solid #f0f0f0; margin-top: 12px; padding: 5px 0 12px; background-color: #fff; }
+  .menu nav ul { width: 100%; }
+  .menu nav li { display: block; width: 100%; text-align: center; }
+  .menu nav li a { display: block; padding: 12px 15px; margin: 0; font-size: 16px; text-align: center; border-bottom: 1px solid #f2f2f2; }
+  .menu nav li a.active { margin-left: 0; }
+  .menu nav li a.button { display: inline-block !important; float: none !important; width: auto; margin: 12px auto 0; padding: 10px 25px; border-bottom: 0; color: #fff; }
+  .menu nav li:last-child a { border-bottom: 0; }
+  section .row > h2, section .row > h3, section .row > p { padding-left: 15px; padding-right: 15px; }
+  section.slide { padding: 80px 0; }
+  section.slide h1 { font-size: 30px; }
+}
+html, body { overflow-x: hidden; }
+
+/* ---- slider captions visible below the image up to 992px ---- */
+@media (max-width: 992px) {
+  header #carousel-header:after { display: none; }
+  #carousel-header .carousel-caption1.hidden-xs,
+  #carousel-header .carousel-text.hidden-xs { display: block !important; }
+  #carousel-header .carousel-caption1,
+  #carousel-header .carousel-text { position: static; padding: 0 15px; text-align: center; }
+  #carousel-header .carousel-caption1 { padding-top: 18px; }
+  #carousel-header .carousel-caption1 h1 { font-size: 22px; line-height: 1.3; color: #233B6C; margin: 0 0 8px; }
+  #carousel-header .carousel-text { padding-bottom: 15px; }
+  #carousel-header .carousel-text p { font-size: 14px; color: #747474; line-height: 1.6; }
+  #carousel-header .carousel-bar.hidden-xs { display: none !important; }
+}
+@media (min-width: 993px) and (max-width: 1199px) {
+  #carousel-header .carousel-caption1 { top: 55px; padding-top: 0; padding-bottom: 0; }
+  #carousel-header .carousel-caption1 h1 { font-size: 28px; line-height: 1.3; margin: 0; }
+  #carousel-header .carousel-bar { top: 148px; }
+  #carousel-header .carousel-text { top: 170px; }
+  #carousel-header .carousel-text p { font-size: 14px; }
+}
+
+/* ---- equal-height cards (services picto grid + numbered cards) ---- */
+@media (min-width: 768px) {
+  section.three.picto .row, section.one.cta-devis .row { display: flex; flex-wrap: wrap; }
+  section.three.picto .row:before, section.three.picto .row:after,
+  section.one.cta-devis .row:before, section.one.cta-devis .row:after { content: none; }
+  section.three.picto .row > h2, section.three.picto .row > p { flex: 0 0 100%; }
+  /* column direction: a col holding heading + text (not just a card) must
+     stack, not lay its children side by side */
+  section.three.picto .row > .col-sm-4,
+  section.one.cta-devis .row > [class*="col-"] { display: flex; flex-direction: column; float: none; }
+  section.three.picto .card, section.one.cta-devis .card { display: flex; flex-direction: column; width: 100%; flex: 1 0 auto; }
+  /* flex columns stretch children: keep the card's image + button at their
+     natural size (else a 176px picto is blown up to the card width) */
+  section.one.cta-devis .card { align-items: flex-start; }
+  section.three.picto .card > .eco-house, section.three.picto .card > .stand-lamp,
+  section.three.picto .card > .pen-and-set-square1, section.three.picto .card > .light-bulb-and-filament,
+  section.three.picto .card > .holding-key, section.three.picto .card > .house-exchange { align-self: center; }
+  section.three.picto .card .button-style1 { margin-top: auto; padding-bottom: 0; }
+}
+@media (max-width: 767px) {
+  section.one.cta-devis .card, section.three.picto .card { margin-bottom: 20px; }
+  section.one.cta-devis .row:last-of-type > div:last-child .card,
+  section.three.picto .row:last-of-type > div:last-child .card { margin-bottom: 0; }
+  section.one.cta-devis .separator, section.three.picto .separator { display: none; }
+}
+
+/* ---- accfive: drop the background-photo spacer column <992px ---- */
+@media (max-width: 991px) {
+  section.accfive .col-sm-7 { width: 100%; }
+  section.accfive .col-sm-5 { display: none; }
+}
+
+/* ---- contact info blocks: text to the right of the pictos <768px ---- */
+@media (max-width: 767px) {
+  section.five .col-sm-4 .row { display: flex; align-items: center; }
+  section.five .col-sm-4 .row:before, section.five .col-sm-4 .row:after { content: none; }
+  section.five .col-sm-4 .row > .col-sm-3 { width: auto; flex: 0 0 auto; }
+  section.five .col-sm-4 .row > .col-sm-9 { flex: 1 1 auto; min-width: 0; }
+  section.five .col-sm-4 .txt p { margin-bottom: 4px; }
+}
+
+/* ---- footer: logo row + even link columns at 768-991px ----
+   only for footers with 3+ columns; a 2-column footer stays side by side */
+@media (min-width: 768px) and (max-width: 991px) {
+  footer .row { display: flex; flex-wrap: wrap; }
+  footer .row:before, footer .row:after { content: none; }
+  footer .row > [class*="col-"] { float: none; }
+  footer .row > div:first-child:nth-last-child(n+3) { flex: 0 0 100%; width: 100%; margin-bottom: 25px; }
+  footer .row > div:first-child:nth-last-child(n+3) ~ div { flex: 1 1 0; width: auto; min-width: 0; padding-right: 10px; }
+}
+
+/* ---- back-to-top floating button (markup via --backtotop) ---- */
+#backtotop { position: fixed; right: 10px; bottom: 62px; z-index: 1000; width: 44px; height: 44px;
+  display: none; text-align: center; line-height: 44px; font-size: 24px; color: #fff;
+  background-color: #233B6C; border-radius: 50%; box-shadow: 0 3px 15px 0 rgba(0,0,0,.25);
+  transition: background-color .3s; }
+#backtotop:hover, #backtotop:focus { background-color: #000; color: #fff; text-decoration: none; }
+
+
+/* ============================================================
+   == chauffagisteessonne.fr QA fixes ==
+   Site-specific; everything is scoped below 1200px (or fixes something
+   broken at every width) so desktop stays identical to the origin.
+   ============================================================ */
+
+/* ---- header: logo row + nav and CTA on ONE line at 768-991px ---- */
+@media (min-width: 768px) and (max-width: 991px) {
+  header .flex-middle { display: flex; flex-wrap: wrap; align-items: center; }
+  header .flex-middle:before, header .flex-middle:after { content: none; }
+  header .flex-middle > [class*="col-"] { float: none; }
+  header .flex-middle > .col-sm-12 { flex: 0 0 100%; }
+  header .flex-middle > .col-sm-10 { flex: 1 1 auto; width: auto; min-width: 0; }
+  header .flex-middle > .col-sm-2 { flex: 0 0 auto; width: auto; padding-left: 0; }
+  header .menu-haut { margin-top: 4px; }
+  header nav ul.menu-top { display: flex; flex-wrap: nowrap; justify-content: center; margin: 0; padding: 0; }
+  header nav ul.menu-top > li > a { padding: 5px 9px; white-space: nowrap; }
+  header .button1.cta3 { margin: 4px 0; white-space: nowrap; }
+  /* the menu is fixed: reserve its real height so page banners aren't hidden */
+  header .menu-wrapper { min-height: 114px; }
+}
+/* ---- 992-1199px: 6 nav items fit on one line with tighter padding ---- */
+@media (min-width: 992px) and (max-width: 1199px) {
+  header nav ul.menu-top { white-space: nowrap; }
+  header nav ul.menu-top > li > a { padding: 5px 10px; }
+}
+
+/* ---- mobile menu: dropdown expands in place instead of covering the
+   items below it (bootstrap only does this for .navbar-nav) ---- */
+@media (max-width: 767px) {
+  header nav ul.menu-top .dropdown-menu { position: static; float: none; width: auto; margin: 0;
+    border: 0; box-shadow: none; background: transparent; padding: 0 0 5px 15px; }
+  /* bootstrap caps the open menu at 340px: use the screen below the bar */
+  header .navbar-collapse.in { max-height: calc(100vh - 70px); }
+}
+
+/* ---- headings: no lone "?" / single word on the last line ---- */
+@media (max-width: 1199px) {
+  h1, h2, h3, h4 { text-wrap: balance; }
+}
+
+/* ---- justified text leaves big gaps in narrow columns ---- */
+@media (max-width: 991px) {
+  section p, footer p.text-justify { text-align: left; }
+}
+
+/* ---- mobile: tighten the 100-110px section spacing (huge on a phone) ---- */
+@media (max-width: 767px) {
+  section.one { padding-top: 50px; padding-bottom: 50px; }
+  /* the quote form overlaps the hero by -170px against a 100px padding;
+     keep that same 70px overlap with the 50px padding */
+  .pre-reservation { margin-top: -120px; }
+  footer { padding-top: 50px !important; }
+  footer #bhinternet { margin-top: 30px; }
+  section.one.cta-devis .card { padding: 35px 25px 30px; }
+}
+
+/* ---- tablet: the cta-devis card overlaps the section above by 150px,
+   which collides with the content there when the columns are narrow ---- */
+@media (min-width: 768px) and (max-width: 991px) {
+  section.one.cta-devis .card { margin-top: 0; }
+  /* 20px section padding + the 750px bootstrap container > 768px viewport */
+  section.one.cta-devis > .container, section.one.bgPrimary > .container { max-width: 100%; }
+}
+
+/* ---- forms: RGPD consent + reCAPTCHA + response line (form-consent.html) ---- */
+.form-consent { text-align: center; margin-top: 10px; clear: both; }
+.form-consent .checkbox { display: inline-block; margin: 5px 0 10px; text-align: left; max-width: 100%; }
+.form-consent .contact_content-form--label { font-family: Roboto, sans-serif; font-size: 13px; font-weight: 400;
+  color: #212121; line-height: 1.5; cursor: pointer; }
+.form-consent .checkbox input[type="checkbox"] { margin-top: 3px; }
+.recaptcha-field { display: flex; justify-content: center; margin: 5px 0 10px; }
+.recaptcha-field .g-recaptcha { transform-origin: 50% 0; }
+.form-response { font-family: Roboto, sans-serif; font-size: 14px; line-height: 1.5; }
+.form-response:empty { display: none; }
+.form-response.error { color: #c0392b; margin: 5px 0 10px; }
+.btn-form.is-sending { opacity: .6; cursor: wait; }
+.message-sent .fa-check-circle { font-size: 60px; color: #20b8cf; margin-bottom: 20px; }
+.message-sent a:not(.button1) { color: #562a83; font-weight: 700; }
