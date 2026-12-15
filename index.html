@@ -141,7 +141,7 @@
       <div class="col-lg-12 text-center time4">
         <h1 class="wow fadeIn" data-wow-duration="1.5s" data-wow-delay="1s" title="Votre chauffagiste de qualité en Essonne"><span>Votre chauffagiste de qualité en Essonne</span></h1>
         <p class="slogan text-center  wow fadeIn" data-wow-duration="1.5s" data-wow-delay="1.3s">Votre habitat est maintenu à une température ambiante pour un confort optimal !</p>
-        <a href="tel:0781427423 " class='call-to-action visible-xs visible-sm'><i class="fa fa-phone-square"></i>07 81 42 74 23</a>
+        <a href="tel:0781427423" class='call-to-action visible-xs visible-sm'><i class="fa fa-phone-square"></i>07 81 42 74 23</a>
         <!-- <a href="tel:0781427423" class='call-to-action visible-xs visible-sm'><i class="fa fa-phone-square"></i>0781427423</a> -->
         <div class="time1">
           <p>24/24 7/7</p>
@@ -165,7 +165,7 @@
     <div class="button-fix hidden-xs">
     <div class="contact-phone">
       <div class="phone"></div>
-      <a href="tel:0781427423 "" class=" txt">07 81 42 74 23</a>
+      <a href="tel:0781427423" class="txt">07 81 42 74 23</a>
     </div>
     <!-- <div class="contact-phone">
       <div class="phone"></div>
@@ -188,7 +188,7 @@
       action="https://jgviaboye9.execute-api.eu-west-3.amazonaws.com/prod/notify">
       <input type="hidden" name="redirectUrl" value="/message-envoye" />
       <input type="hidden" name="type" value="contact" />
-      <input type="hidden" name="website" value="https://www.chauffagisteessonne.fr/" />
+      <input type="hidden" name="website" value="203" />
       <input type="hidden" name="lang" value="fr" />
       <input type="hidden" name="firstName" value="" />
       <input type="hidden" name="key" value="6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe" />
@@ -496,7 +496,7 @@
         <div class="separator"></div>
         <div class="text-center">
           <h2 title="Besoin d’un chauffagiste en Essonne ?">Besoin d’un chauffagiste en Essonne ?</h2>
-          <p class="intro text-center">Pour un contact direct, appelez nos spécialistes en chauffage au <a href="tel:0781427423 ">07 81 42 74 23</a>. Vous pouvez aussi nous joindre en remplissant notre formulaire de contact en ligne pour une demande d’information ou un devis gratuit.</p>
+          <p class="intro text-center">Pour un contact direct, appelez nos spécialistes en chauffage au <a href="tel:0781427423">07 81 42 74 23</a>. Vous pouvez aussi nous joindre en remplissant notre formulaire de contact en ligne pour une demande d’information ou un devis gratuit.</p>
           <a href="./contact.html" class="button2">
             <span class="txt">Contactez-nous</span>
           </a>
@@ -652,7 +652,7 @@ $('.clockpicker').clockpicker({
         '                   Leur traitement a pour finalité de traiter votre demande spécifique.<br>' +
         '                   Les données collectées sont conservées pour la durée de nos relations commerciales + 1 an. Conformément à la loi' +
         '                   « informatique et libertés », vous pouvez exercer votre droit d’accès aux données vous concernant et les faire rectifier' +
-        '                   auprès de notre référent à <a href="mailto:"'+conf_email+'">'+conf_email+'</a>.<br>' +
+        '                   auprès de notre référent à <a href="mailto:'+conf_email+'">'+conf_email+'</a>.<br>' +
         '                   Vous disposez également d’un droit de rectification, à l’oubli, à la portabilité, de limitation ou d’opposition auprès de notre référent à ' +
         '                   <a href="mailto:'+conf_email+'">'+conf_email+'</a>.<br><br>' +
         '                   En dernier recours, vous pouvez déposer une réclamation auprès de la CNIL.' +
@@ -789,7 +789,8 @@ $('.clockpicker').clockpicker({
   })(window.jQuery);
 
   // The origin's RGPD modal builds its first mailto link with a stray quote
-  // (href="mailto:"), so it opens an empty mail.
+  // (href="mailto:"), so it opens an empty mail. Fixed in footer.html too;
+  // kept here in case footer.html is re-extracted (no-op otherwise).
   $(function () {
     if (window.conf_email) {
       $('#modal-rgpd a[href="mailto:"]').attr('href', 'mailto:' + window.conf_email)
@@ -799,7 +800,7 @@ $('.clockpicker').clockpicker({
 </script>
 
   <!-- contact / devis forms: AJAX submit + reCAPTCHA v2 (see assets/js/formSubmit.js) -->
-<script src="./assets/js/formSubmit.js" type="text/javascript"></script>
+<script src="assets/js/formSubmit.js" type="text/javascript"></script>
 <script type="text/javascript">
   // load Google's reCAPTCHA only on pages that carry a widget
   if (document.querySelector('.g-recaptcha')) {

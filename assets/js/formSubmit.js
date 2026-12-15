@@ -5,7 +5,14 @@
 // The token travels with the form as g-recaptcha-response and must be
 // verified server-side: never call Google's siteverify from the browser.
 
-var FORM_REDIRECT = "/message-envoye";
+// Resolve the redirect against the site's own base (this script lives at
+// <base>assets/js/formSubmit.js), not the domain root: the site is also
+// served from a sub-path (GitHub Pages preview), where "/message-envoye.html"
+// would leave the site.
+var SITE_BASE = ((document.currentScript && document.currentScript.src) || "")
+  .replace(/assets\/js\/formSubmit\.js.*$/, "") || "/";
+var FORM_REDIRECT = SITE_BASE +
+  "/message-envoye.html".replace(/^\//, "");
 var RECAPTCHA_SITE_KEY = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
 
 (function ($) {

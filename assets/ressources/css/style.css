@@ -212,3 +212,43 @@ html, body { overflow-x: hidden; }
 .btn-form.is-sending { opacity: .6; cursor: wait; }
 .message-sent .fa-check-circle { font-size: 60px; color: #20b8cf; margin-bottom: 20px; }
 .message-sent a:not(.button1) { color: #562a83; font-weight: 700; }
+
+/* ---- home: RGE / PG / PMG certification logos on ONE line below 992px
+   (QA). They need ~390px at natural size; narrower columns pushed PMG to a
+   second line. Widths keep their 92:110:164 proportions and are capped at the
+   natural size (never upscaled); the gaps scale too. Desktop untouched. ---- */
+@media (max-width: 991px) {
+  img[src$="img/rge.png"], img[src$="img/pga.png"], img[src$="img/pmg.png"] { height: auto; }
+  img[src$="img/rge.png"] { width: 23.6%; max-width: 92px; margin-right: 2.5% !important; }
+  img[src$="img/pga.png"] { width: 28.2%; max-width: 110px; margin-right: 2.5% !important; }
+  img[src$="img/pmg.png"] { width: 42.1%; max-width: 164px; }
+}
+@media (max-width: 991px) {
+  /* the floated RGE/PG logos end a few px below PMG: clear them so the next
+     column's text (stacked below on phones) doesn't wrap beside the row */
+  div:has(> img[src$="img/pmg.png"])::after { content: ""; display: table; clear: both; }
+}
+
+/* ---- mobile menu: finger-sized tap targets (QA). Sub-menu links were 22px
+   tall with 3px gaps (11px text), top links 38px: now >= 44px each, a thin
+   divider between sub-items, slightly larger text. ---- */
+@media (max-width: 767px) {
+  header nav ul.menu-top > li > a { padding: 14px 20px; margin: 2px 0; font-size: 12px; line-height: 18px; }
+  header nav ul.menu-top .dropdown-menu { padding: 0 0 6px 10px; }
+  header nav ul.menu-top .dropdown-menu > li > a { display: block; padding: 13px 20px; min-height: 44px;
+    font-size: 12px; line-height: 18px; white-space: normal; border-bottom: 1px solid #f2f2f2;
+    border-radius: 0; }
+  header nav ul.menu-top .dropdown-menu > li:last-child > a { border-bottom: 0; }
+}
+/* touch screens: a tapped link keeps :hover, so it looked selected (purple)
+   next to the real current page — only .active is highlighted there */
+@media (max-width: 767px) and (hover: none) {
+  header nav ul.menu-top > li > a:not(.active):hover { background: none; color: #8f8f8f; }
+}
+
+/* ---- home hero h1 on phones (QA): 35px left "CHAUFFAGISTE" 6px of room
+   at 320px and it overflowed on real devices. Scales 24px (320) -> 30px
+   (400+); tablet/desktop keep the origin's 45/60px. ---- */
+@media (max-width: 767px) {
+  .bandeau .middle h1 span { font-size: clamp(24px, 7.5vw, 30px); line-height: 1.2; }
+}
