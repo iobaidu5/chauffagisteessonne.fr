@@ -252,3 +252,17 @@ html, body { overflow-x: hidden; }
 @media (max-width: 767px) {
   .bandeau .middle h1 span { font-size: clamp(24px, 7.5vw, 30px); line-height: 1.2; }
 }
+
+/* ---- home quick form below 992px (QA): fields stack, so the Envoyer button
+   had its own row ABOVE the consent + reCAPTCHA. Reorder: fields, consent,
+   reCAPTCHA, then the button. Desktop keeps fields + button on one row. ---- */
+@media (max-width: 991px) {
+  .pre-reservation { display: flex; flex-wrap: wrap; }
+  .pre-reservation:before, .pre-reservation:after { content: none; }
+  .pre-reservation > [class*="col-"] { float: none; }
+  .pre-reservation > :has(.form-consent) { order: 1; }
+  .pre-reservation > :has(> .btn-form) { order: 2; }
+}
+@media (max-width: 767px) {
+  .pre-reservation > [class*="col-"] { width: 100%; }
+}
